@@ -217,6 +217,15 @@
             </div>
           </li>
           <li class="list-row">
+            <div><img class="size-14" src="static/img/ffxiv-icon.webp" /></div>
+            <div class="text-base">
+              <div class="text-lg">Final Fantasy XIV</div>
+            </div>
+            <a class="btn btn-square btn-ghost" data-dialog-toggle="modal__ffxivprofile">
+              <i class="bi bi-person-vcard text-2xl"></i>
+            </a>
+          </li>
+          <li class="list-row">
             <div><img class="size-14" src="static/img/cs2-app.webp" /></div>
             <div class="text-base">
               <div class="text-lg">Counter-Strike 2</div>
@@ -229,10 +238,10 @@
     </dialog>
     <!-- Modal Mobile Games Profiles -->
     <dialog class="modal" id="modal__gflprofile">
-      <div class="modal-box container max-h-dvh bg-transparent overflow-visible">
+      <div class="modal-box container max-h-dvh bg-transparent overflow-visible text-center">
         <div class="hover-3d">
           <!-- content -->
-          <figure class="max-w-dvw">
+          <figure class="max-w-dvw md:max-w-[50dvw]">
             <img src="static/img/gfl-profile.webp" />
           </figure>
           <!-- 8 empty divs needed for the 3D effect -->
@@ -249,7 +258,7 @@
       <div class="modal-backdrop" data-dialog-toggle="modal__gflprofile"></div>
     </dialog>
     <dialog class="modal" id="modal__gfl2profile">
-      <div class="modal-box container max-h-dvh bg-transparent overflow-visible">
+      <div class="modal-box container max-h-dvh bg-transparent overflow-visible text-center">
         <div class="hover-3d">
           <!-- content -->
           <figure class="max-w-dvw md:max-w-[50dvw]">
@@ -267,6 +276,26 @@
         </div>
       </div>
       <div class="modal-backdrop" data-dialog-toggle="modal__gfl2profile"></div>
+    </dialog>
+    <dialog class="modal mx-auto" id="modal__ffxivprofile">
+      <div class="modal-box container max-h-dvh bg-transparent overflow-visible text-center">
+        <div class="hover-3d">
+          <!-- content -->
+          <figure class="max-w-dvw md:max-w-[50dvw]">
+            <img src="static/img/ffxiv-profile.webp" />
+          </figure>
+          <!-- 8 empty divs needed for the 3D effect -->
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+      </div>
+      <div class="modal-backdrop" data-dialog-toggle="modal__ffxivprofile"></div>
     </dialog>
   </body>
 </html>
