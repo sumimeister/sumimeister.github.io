@@ -61,6 +61,41 @@ layer(utilities);
 }
 
 @layer utilities {
+  /* divider 漸變柔和光暈效果 */
+  .divider-glow {
+    @apply border-none h-1 bg-gradient-to-r from-transparent via-primary/20 to-transparent;
+    box-shadow: 0 0 4px 1px #73c2fb22;
+    opacity: 0.7;
+  }
+
+  /* hover-3d 區塊美化 */
+  .hover-3d {
+    @apply transition-all duration-300 backdrop-blur-md bg-white/10 border border-primary/20 shadow-lg rounded-xl;
+  }
+
+  /* modal-backdrop 美化 */
+  .modal-backdrop {
+    @apply backdrop-blur-sm bg-gradient-to-br from-black/40 via-primary/10 to-transparent;
+    transition: background 0.3s, filter 0.3s;
+  }
+
+  /* icon hover 動態效果 */
+  .bi-discord:hover {
+    color: #5865f2;
+    filter: drop-shadow(0 0 6px #5865f2);
+  }
+  .bi-twitter:hover {
+    color: #1da1f2;
+    filter: drop-shadow(0 0 6px #1da1f2);
+  }
+  .bi-youtube:hover {
+    color: #ff0000;
+    filter: drop-shadow(0 0 6px #ff0000);
+  }
+  .bi-person-vcard:hover {
+    color: #73c2fb;
+    filter: drop-shadow(0 0 6px #73c2fb);
+  }
 }
 
 @layer base {

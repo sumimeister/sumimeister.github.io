@@ -101,7 +101,7 @@
           </div>
         </div>
         <div class="divider">Links</div>
-        <div class="px-4">
+        <div class="px-4 space-y-1">
           <p class="text-base">
             <i class="bi-discord mr-1"></i>
             <span>@stevesepp87</span>
@@ -184,65 +184,65 @@
     </dialog>
     <!-- Modal Mobile Games -->
     <dialog class="modal" id="modal__mobilegames">
-      <div class="modal-box max-w-prose max-h-dvh border border-slate-400">
-        <button class="btn btn-sm btn-circle btn-ghost float-right" data-dialog-toggle="modal__mobilegames">✕</button>
+      <div class="modal-box max-w-prose max-h-dvh border border-slate-400 shadow-2xl backdrop-blur-lg bg-white/10">
+        <button class="btn btn-sm btn-circle btn-ghost float-right hover-scale" data-dialog-toggle="modal__mobilegames">✕</button>
         <div class="md:text-2xl text-xl font-bold">Game Collection</div>
-        <hr class="mb-8 mt-6" />
-        <ul class="list">
-          <li class="list-row">
-            <div><img class="size-14" src="static/img/gfl-app.webp" /></div>
+        <hr class="mb-8 mt-6 divider-glow" />
+        <ul class="list space-y-2">
+          <li class="list-row hover-scale">
+            <div><img class="size-14 hover-scale shadow-lg" src="static/img/gfl-app.webp" /></div>
             <div class="text-base">
               <div class="text-lg">少女前線</div>
               <div class="font-semibold opacity-60">UID: 3447</div>
             </div>
-            <a class="btn btn-square btn-ghost" data-dialog-toggle="modal__gflprofile">
+            <a class="btn btn-square btn-ghost hover-scale" data-dialog-toggle="modal__gflprofile">
               <i class="bi bi-person-vcard text-2xl"></i>
             </a>
           </li>
-          <li class="list-row">
-            <div><img class="size-14" src="static/img/gfl2-app.webp" /></div>
+          <li class="list-row hover-scale">
+            <div><img class="size-14 hover-scale shadow-lg" src="static/img/gfl2-app.webp" /></div>
             <div class="text-base">
               <div class="text-lg">少女前線2：追放</div>
               <div class="font-semibold opacity-60">UID: 3372080</div>
             </div>
-            <a class="btn btn-square btn-ghost" data-dialog-toggle="modal__gfl2profile">
+            <a class="btn btn-square btn-ghost hover-scale" data-dialog-toggle="modal__gfl2profile">
               <i class="bi bi-person-vcard text-2xl"></i>
             </a>
           </li>
-          <li class="list-row">
-            <div><img class="size-14" src="static/img/zzz-app.webp" /></div>
+          <li class="list-row hover-scale">
+            <div><img class="size-14 hover-scale shadow-lg" src="static/img/zzz-app.webp" /></div>
             <div class="text-base">
               <div class="text-lg">絕區零</div>
               <div class="font-semibold opacity-60">UID: 1312987284</div>
             </div>
           </li>
-          <li class="list-row">
-            <div><img class="size-14" src="static/img/ffxiv-icon.webp" /></div>
+          <li class="list-row hover-scale">
+            <div><img class="size-14 hover-scale shadow-lg" src="static/img/ffxiv-icon.webp" /></div>
             <div class="text-base">
               <div class="text-lg">Final Fantasy XIV</div>
             </div>
-            <a class="btn btn-square btn-ghost" data-dialog-toggle="modal__ffxivprofile">
+            <a class="btn btn-square btn-ghost hover-scale" data-dialog-toggle="modal__ffxivprofile">
               <i class="bi bi-person-vcard text-2xl"></i>
             </a>
           </li>
-          <li class="list-row">
-            <div><img class="size-14" src="static/img/cs2-app.webp" /></div>
+          <li class="list-row hover-scale">
+            <div><img class="size-14 hover-scale shadow-lg" src="static/img/cs2-app.webp" /></div>
             <div class="text-base">
               <div class="text-lg">Counter-Strike 2</div>
             </div>
           </li>
         </ul>
-        <div class="divider"></div>
+        <div class="divider divider-glow"></div>
       </div>
-      <div class="modal-backdrop" data-dialog-toggle="modal__mobilegames"></div>
+      <div class="modal-backdrop backdrop-blur-sm bg-gradient-to-br from-black/40 via-primary/10 to-transparent" data-dialog-toggle="modal__mobilegames"></div>
     </dialog>
     <!-- Modal Mobile Games Profiles -->
     <dialog class="modal" id="modal__gflprofile">
-      <div class="modal-box container max-h-dvh bg-transparent overflow-visible text-center">
-        <div class="hover-3d">
+      <div class="modal-box container max-h-dvh backdrop-blur-md bg-white/10 border border-slate-400 shadow-2xl overflow-visible text-center">
+        <div class="hover-3d rounded-xl shadow-lg border border-primary/20 bg-white/10">
           <!-- content -->
-          <figure class="max-w-dvw md:max-w-[50dvw]">
-            <img src="static/img/gfl-profile.webp" />
+          <figure class="max-w-dvw md:max-w-[50dvw] mx-auto">
+            <img class="rounded-xl shadow-xl max-h-[80dvh]" src="static/img/gfl-profile.webp" />
           </figure>
           <!-- 8 empty divs needed for the 3D effect -->
           <div></div>
@@ -255,14 +255,14 @@
           <div></div>
         </div>
       </div>
-      <div class="modal-backdrop" data-dialog-toggle="modal__gflprofile"></div>
+      <div class="modal-backdrop backdrop-blur-sm bg-gradient-to-br from-black/40 via-primary/10 to-transparent" data-dialog-toggle="modal__gflprofile"></div>
     </dialog>
     <dialog class="modal" id="modal__gfl2profile">
-      <div class="modal-box container max-h-dvh bg-transparent overflow-visible text-center">
-        <div class="hover-3d">
+      <div class="modal-box container max-h-dvh backdrop-blur-md bg-white/10 border border-slate-400 shadow-2xl overflow-visible text-center">
+        <div class="hover-3d rounded-xl shadow-lg border border-primary/20 bg-white/10">
           <!-- content -->
-          <figure class="max-w-dvw md:max-w-[50dvw]">
-            <img src="static/img/gfl2-profile.webp" />
+          <figure class="max-w-dvw md:max-w-[50dvw] mx-auto">
+            <img class="rounded-xl shadow-xl max-h-[80dvh]" src="static/img/gfl2-profile.webp" />
           </figure>
           <!-- 8 empty divs needed for the 3D effect -->
           <div></div>
@@ -275,14 +275,14 @@
           <div></div>
         </div>
       </div>
-      <div class="modal-backdrop" data-dialog-toggle="modal__gfl2profile"></div>
+      <div class="modal-backdrop backdrop-blur-sm bg-gradient-to-br from-black/40 via-primary/10 to-transparent" data-dialog-toggle="modal__gfl2profile"></div>
     </dialog>
     <dialog class="modal mx-auto" id="modal__ffxivprofile">
-      <div class="modal-box container max-h-dvh bg-transparent overflow-visible text-center">
-        <div class="hover-3d">
+      <div class="modal-box container max-h-dvh backdrop-blur-md bg-white/10 border border-slate-400 shadow-2xl overflow-visible text-center">
+        <div class="hover-3d rounded-xl shadow-lg border border-primary/20 bg-white/10">
           <!-- content -->
-          <figure class="max-w-dvw md:max-w-[50dvw]">
-            <img src="static/img/ffxiv-profile.webp" />
+          <figure class="max-w-dvw md:max-w-[50dvw] mx-auto">
+            <img class="rounded-xl shadow-xl max-h-[80dvh]" src="static/img/ffxiv-profile.webp" />
           </figure>
           <!-- 8 empty divs needed for the 3D effect -->
           <div></div>
@@ -295,7 +295,7 @@
           <div></div>
         </div>
       </div>
-      <div class="modal-backdrop" data-dialog-toggle="modal__ffxivprofile"></div>
+      <div class="modal-backdrop backdrop-blur-sm bg-gradient-to-br from-black/40 via-primary/10 to-transparent" data-dialog-toggle="modal__ffxivprofile"></div>
     </dialog>
   </body>
 </html>
