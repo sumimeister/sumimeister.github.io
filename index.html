@@ -17,14 +17,20 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
   </head>
   <body>
-    <div class="view-tile absolute left-0 top-0 z-50 pointer-events-none" id="particles"></div>
+    <div class="bg-canvas" aria-hidden="true">
+      <div class="bg-orb bg-orb-1"></div>
+      <div class="bg-orb bg-orb-2"></div>
+      <div class="bg-orb bg-orb-3"></div>
+      <div id="bg-grain"></div>
+      <div id="particles"></div>
+    </div>
     <div class="view-tile flex items-center justify-center flex-col py-8">
       <div class="grow flex flex-col items-center justify-center">
         <span class="view-title animate__animated animate__fadeIn animate__slow">尾矢すみ</span>
         <div class="pt-12 join">
-          <button class="btn btn-outline join-item" data-dialog-toggle="modal__about">Profile</button>
-          <button class="btn btn-outline join-item" data-dialog-toggle="modal__songlist">Playlist</button>
-          <div class="tooltip tooltip-info tooltip-bottom" data-tip="非官方 Gawr Gura Discord 粉絲群">
+          <button class="btn btn-outline join-item animate__animated animate__fadeInUp" style="animation-delay:.2s" data-dialog-toggle="modal__about">Profile</button>
+          <button class="btn btn-outline join-item animate__animated animate__fadeInUp" style="animation-delay:.4s" data-dialog-toggle="modal__songlist">Playlist</button>
+          <div class="tooltip tooltip-info tooltip-bottom animate__animated animate__fadeInUp" style="animation-delay:.6s" data-tip="非官方 Gawr Gura Discord 粉絲群">
             <button class="btn btn-outline join-item" data-dialog-toggle="modal__discord">Discord</button>
           </div>
         </div>

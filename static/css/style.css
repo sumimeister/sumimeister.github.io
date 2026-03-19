@@ -1,7 +1,6 @@
 @import 'tailwindcss';
 @plugin "daisyui";
-@import url(https://fonts.googleapis.com/earlyaccess/cwtexyen.css)
-layer(utilities);
+@import url(https://fonts.googleapis.com/earlyaccess/cwtexyen.css) layer(utilities);
 
 /*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
@@ -60,26 +59,101 @@ layer(utilities);
   }
 }
 
+.bg-canvas {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  mix-blend-mode: screen;
+}
+
+.bg-orb-1 {
+  width: 65vmax;
+  height: 65vmax;
+  background: radial-gradient(circle at center, rgba(115, 194, 251, 0.26) 0%, transparent 65%);
+  top: -18vmax;
+  left: -12vmax;
+  animation: bg-drift-1 24s ease-in-out infinite alternate;
+}
+
+.bg-orb-2 {
+  width: 55vmax;
+  height: 55vmax;
+  background: radial-gradient(circle at center, rgba(148, 110, 230, 0.2) 0%, transparent 65%);
+  bottom: -14vmax;
+  right: -10vmax;
+  animation: bg-drift-2 30s ease-in-out infinite alternate;
+}
+
+.bg-orb-3 {
+  width: 48vmax;
+  height: 48vmax;
+  background: radial-gradient(circle at center, rgba(56, 189, 248, 0.17) 0%, transparent 65%);
+  top: 35%;
+  left: 50%;
+  animation: bg-drift-3 20s ease-in-out infinite alternate;
+}
+
+#bg-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  background-repeat: repeat;
+}
+
+@keyframes bg-drift-1 {
+  0% {
+    transform: translate(0vw, 0vh) scale(1);
+  }
+  100% {
+    transform: translate(5vw, 8vh) scale(1.12);
+  }
+}
+
+@keyframes bg-drift-2 {
+  0% {
+    transform: translate(0vw, 0vh) scale(1);
+  }
+  100% {
+    transform: translate(-4vw, -6vh) scale(1.1);
+  }
+}
+
+@keyframes bg-drift-3 {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    transform: translate(-44%, -57%) scale(1.18);
+  }
+}
+
 @layer utilities {
-  /* divider 漸變柔和光暈效果 */
   .divider-glow {
     @apply border-none h-1 bg-gradient-to-r from-transparent via-primary/20 to-transparent;
     box-shadow: 0 0 4px 1px #73c2fb22;
     opacity: 0.7;
   }
 
-  /* hover-3d 區塊美化 */
   .hover-3d {
     @apply transition-all duration-300 backdrop-blur-md bg-white/10 border border-primary/20 shadow-lg rounded-xl;
   }
 
-  /* modal-backdrop 美化 */
   .modal-backdrop {
     @apply backdrop-blur-sm bg-gradient-to-br from-black/40 via-primary/10 to-transparent;
-    transition: background 0.3s, filter 0.3s;
+    transition:
+      background 0.3s,
+      filter 0.3s;
   }
 
-  /* icon hover 動態效果 */
   .bi-discord:hover {
     color: #5865f2;
     filter: drop-shadow(0 0 6px #5865f2);
