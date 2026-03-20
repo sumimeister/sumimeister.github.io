@@ -8,7 +8,16 @@ const updateDiscordServerInfo = async () => {
   document.getElementById('server-members').innerText = response.data.approximate_member_count.toLocaleString();
 };
 
+const randomizeLoaderPosition = () => {
+  const orbits = document.querySelectorAll('.orbit');
+  orbits.forEach((orbit) => {
+    const randomDelay = Math.random() * -3;
+    orbit.style.animationDelay = randomDelay + 's';
+  });
+};
+
 (async () => {
+  randomizeLoaderPosition();
   await loadBasic(tsParticles);
   await tsParticles.load({
     id: 'particles',
@@ -44,4 +53,11 @@ const updateDiscordServerInfo = async () => {
   });
 
   await updateDiscordServerInfo();
+
+  setTimeout(() => {
+    const loadingScreen = document.getElementById('loading-screen');
+    if (loadingScreen) {
+      loadingScreen.remove();
+    }
+  }, 2000);
 })();

@@ -172,6 +172,135 @@
   }
 }
 
+.loader-container {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(115, 194, 251, 0.2);
+}
+.orbit-1 {
+  width: 80px;
+  height: 80px;
+  animation: revolve1 3s linear infinite;
+}
+.orbit-2 {
+  width: 60px;
+  height: 60px;
+  animation: revolve2 2.2s linear infinite reverse;
+}
+.orbit-3 {
+  width: 40px;
+  height: 40px;
+  animation: revolve1 1.5s linear infinite;
+}
+
+.planet {
+  position: absolute;
+  border-radius: 50%;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.planet-1 {
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle at 30% 30%, #73c2fb, #38bdf8);
+  box-shadow: 0 0 10px rgba(115, 194, 251, 0.6);
+}
+.planet-2 {
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle at 30% 30%, #94c6e6, #60a5fa);
+  box-shadow: 0 0 8px rgba(148, 198, 230, 0.5);
+}
+.planet-3 {
+  width: 5px;
+  height: 5px;
+  background: radial-gradient(circle at 30% 30%, #38bdf8, #0ea5e9);
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.4);
+}
+
+.loader-center {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle, #73c2fb, rgba(115, 194, 251, 0.3));
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+  box-shadow: 0 0 15px rgba(115, 194, 251, 0.5);
+}
+
+@keyframes revolve1 {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes revolve2 {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+.loading-text {
+  color: #73c2fb;
+  font-size: 14px;
+  letter-spacing: 2px;
+  animation: textShimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes textShimmer {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+#loading-screen {
+  animation: fadeOutScreen 0.6s ease-out forwards;
+  animation-delay: 1s;
+}
+
+@keyframes fadeOutScreen {
+  from {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  to {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
 @layer base {
   :root {
     @apply bg-transparent;
