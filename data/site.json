@@ -116,7 +116,8 @@
     "bd0b9309c374090d.png",
     "dd28e816e13460f5.png",
     "16b314b04baf54c3.png",
-    "f496848eb5609c75.jpg"
+    "f496848eb5609c75.jpg",
+    "b68c5531560ae71a.jpg"
   ],
   "games": [
     [
@@ -355,6 +356,7 @@
     "bd0b9309c374090d.png": "wide",
     "dd28e816e13460f5.png": "wide",
     "16b314b04baf54c3.png": "square",
-    "f496848eb5609c75.jpg": "square"
+    "f496848eb5609c75.jpg": "square",
+    "b68c5531560ae71a.jpg": "square"
   }
 }
