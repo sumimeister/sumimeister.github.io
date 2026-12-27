@@ -1,326 +1,96 @@
-<!-- @prettier -->
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="title" content="尾矢すみ的み" />
-    <meta name="description" content="酥米的個人網站" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>み</title>
-    <script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/@tsparticles/basic@3.4.0/tsparticles.basic.bundle.min.js" defer></script>
-    <script src="static/js/initialize.min.js" defer></script>
-    <script src="static/js/index.js" defer></script>
-    <link rel="stylesheet" href="static/css/style.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-  </head>
-  <body>
-    <!-- Loading Screen -->
-    <div id="loading-screen" class="fixed inset-0 bg-linear-to-t from-neutral-800 to-slate-950 flex items-center justify-center z-50">
-      <div class="flex flex-col items-center gap-6">
-        <div class="loader-container">
-          <div class="orbit orbit-1">
-            <div class="planet planet-1"></div>
-          </div>
-          <div class="orbit orbit-2">
-            <div class="planet planet-2"></div>
-          </div>
-          <div class="orbit orbit-3">
-            <div class="planet planet-3"></div>
-          </div>
-          <div class="loader-center"></div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050913">
+<title>み</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="static/css/lunar.css">
+<style>#saturn.photo::before{filter:url(#saturn-key)}</style>
+<script defer src="static/js/lunar.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <filter id="saturn-key" color-interpolation-filters="sRGB">
+      <feConvolveMatrix order="3" kernelMatrix="0 -.4 0 -.4 2.6 -.4 0 -.4 0"
+        divisor="1" edgeMode="duplicate" preserveAlpha="true"/>
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        3 3 3 0 -.12"/>
+    </filter>
+  </defs>
+</svg>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header>
+<a class="brand" href="#home"><i></i>oyasumi.me</a>
+<nav id="nav"><a href="#home">Home</a><a href="#profile">Profile</a><a href="#gallery">Gallery</a><a href="#games">Games</a><a href="#music">Music</a><a href="#atlantis">AtlantisCord</a><a href="#lunaria">Lunaria</a></nav>
+<div class="tools">
+<select aria-label="Language" id="language"><option>繁中</option><option>EN</option><option>日本語</option></select>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu">☰</button>
+</div>
+</header>
+<main>
+<section id="home">
+<div class="planet"><img src="static/gallery/2ee0d49266c49e33.jpg" alt=""></div>
+<div class="intro"><div class="ornament">✦</div><h1 lang="ja">尾矢すみ</h1><p>OYASUMI.ME</p>
+<a class="explore" href="#profile"><span>向右探索</span><b></b></a></div>
+</section>
+<section id="profile"><article><h2>Profile</h2>
+<div class="glass"><div class="person"><img src="static/img/4e811d9984023cd7.webp" alt=""><div><h3 lang="ja"></h3><small></small></div></div><div class="tags"></div>
+<div class="link-title">Links</div><div id="links"><button id="copy" aria-live="polite"><i class="bi bi-discord" aria-hidden="true"></i><span></span></button></div></div></article></section>
+<section id="gallery"><article><h2>Gallery</h2><div class="strip"></div></article></section>
+<section id="games"><article><h2>Games</h2><div class="accordion"></div></article></section>
+<section id="music"><h2>Music</h2><article><iframe title="Spotify playlist" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture"></iframe><a id="spotify" target="_blank" rel="noopener">Spotify ↗</a></article></section>
+<section id="atlantis">
+  <article class="atlantis-layout">
+    <div class="atlantis-intro">
+      <h2>AtlantisCord</h2>
+      <p id="atlantis-description">Gawr Gura 非官方粉絲社群</p>
+    </div>
+    <div class="invite-card">
+      <div class="invite-banner"><img id="server-banner" alt="" hidden></div>
+      <div class="invite-content">
+        <div class="invite-icon"><i class="bi bi-discord" aria-hidden="true"></i><img id="server-icon" alt="" hidden></div>
+        <h3 id="server-name">AtlantisCord</h3>
+        <div class="invite-counts">
+          <span><i class="online-dot" aria-hidden="true"></i><b id="server-online">—</b> <span id="online-label">在線</span></span>
+          <span><i class="member-dot" aria-hidden="true"></i><b id="server-members">—</b> <span id="members-label">位成員</span></span>
         </div>
-        <p class="loading-text">Loading...</p>
+        <p class="invite-status" id="invite-status" role="status">讀取社群資訊中…</p>
+        <a class="invite-join" href="https://discord.gg/AtlantisCord" target="_blank" rel="noopener noreferrer"><i class="bi bi-discord" aria-hidden="true"></i><span id="invite-join-label">加入 Discord</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
       </div>
     </div>
-    <!-- Background Canvas -->
-    <div class="bg-canvas" aria-hidden="true">
-      <div class="bg-orb bg-orb-1"></div>
-      <div class="bg-orb bg-orb-2"></div>
-      <div class="bg-orb bg-orb-3"></div>
-      <div id="bg-grain"></div>
-      <div id="particles"></div>
-    </div>
-    <div class="view-tile flex items-center justify-center flex-col py-8">
-      <div class="grow flex flex-col items-center justify-center">
-        <span class="view-title animate__animated animate__fadeIn animate__slow">尾矢すみ</span>
-        <div class="pt-12 join">
-          <button class="btn btn-outline join-item animate__animated animate__fadeInUp" style="animation-delay:.2s" data-dialog-toggle="modal__about">Profile</button>
-          <button class="btn btn-outline join-item animate__animated animate__fadeInUp" style="animation-delay:.4s" data-dialog-toggle="modal__songlist">Playlist</button>
-          <div class="tooltip tooltip-info tooltip-bottom animate__animated animate__fadeInUp" style="animation-delay:.6s" data-tip="非官方 Gawr Gura Discord 粉絲群">
-            <button class="btn btn-outline join-item" data-dialog-toggle="modal__discord">Discord</button>
-          </div>
+  </article>
+</section>
+<section id="lunaria">
+  <div class="luna-stage">
+    <div class="portrait"></div>
+    <article>
+      <h2>Lunaria</h2>
+      <div class="chapters" role="navigation" aria-label="Lunaria">
+        <a href="#lunaria">Profile</a>
+        <a href="#lunaria-intro">Introduction</a>
+        <a href="#lunaria-behind">Behind Lunaria</a>
+        <a href="#lunaria-chess">Chess System</a>
+      </div>
+      <div class="pages">
+        <div class="chapter" aria-label="Profile">
+          <h3></h3><p></p><small></small><div class="tags"></div>
+          <a id="lichess" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">♞</span> Lichess · @Lunaria1221 ↗</a>
+          <div id="story"></div><blockquote hidden></blockquote>
         </div>
+        <div class="chapter" id="lunaria-intro" aria-label="Introduction"></div>
+        <div class="chapter" id="lunaria-behind" aria-label="Behind Lunaria"></div>
+        <div class="chapter" id="lunaria-chess" aria-label="Chess System"></div>
       </div>
-      <footer class="footer footer-center">
-        <aside>
-          <p id="copyright-footer"></p>
-        </aside>
-      </footer>
-    </div>
-    <!-- Modal About -->
-    <dialog class="modal" id="modal__about">
-      <div class="modal-box max-w-prose max-h-[90dvh] border border-slate-400">
-        <button class="btn btn-sm btn-circle btn-ghost float-right" data-dialog-toggle="modal__about">✕</button>
-        <div class="md:text-2xl text-xl font-bold">Profile</div>
-        <hr class="mb-8 mt-6" />
-        <div class="grid gap-x-4 grid-cols-2">
-          <div class="m-auto max-sm:avatar sm:row-span-2">
-            <div
-              class="max-sm:w-32 max-sm:rounded-full max-sm:ring max-sm:ring-offset-3 max-sm:ring-secondary max-sm:ring-offset-base-100"
-            >
-              <img class="max-sm:scale-200 origin-[50%_10%]" src="static/img/shanhai-nobg-flip.webp" />
-            </div>
-          </div>
-          <div class="text-base my-auto">
-            <p class="font-bold uppercase" style="color: #73c2fb">Oya Sumi</p>
-            <p class="text-3xl font-bold" style="color: #73c2fb">尾矢すみ</p>
-            <p style="color: #73c2fb">酥米、林昕渪</p>
-          </div>
-          <div class="text-base max-sm:col-span-2">
-            <div class="divider"></div>
-            <div class="mt-4">
-              <span class="badge md:badge-lg badge-outline badge-secondary py-3.5 my-1 bg-secondary/10">
-                <i class="bi bi-person-fill"></i>
-                INTP
-              </span>
-              <span class="badge md:badge-lg badge-outline badge-error py-3.5 my-1 bg-error/10">
-                <i class="bi bi-person-dash-fill"></i>
-                Social Anxiety
-              </span>
-              <span class="badge md:badge-lg badge-outline badge-info py-3.5 my-1 bg-info/10">
-                <i class="bi bi-circle-fill"></i>
-                百鬼組
-              </span>
-              <span class="badge md:badge-lg badge-outline badge-info py-3.5 my-1 bg-info/10">
-                <i class="bi bi-circle-fill"></i>
-                ヰ組
-              </span>
-              <span class="badge md:badge-lg badge-outline badge-success py-3.5 my-1 bg-success/10">
-                <i class="bi bi-suit-heart-fill"></i>
-                Games
-              </span>
-              <span class="badge md:badge-lg badge-outline badge-success py-3.5 my-1 bg-success/10">
-                <i class="bi bi-suit-heart-fill"></i>
-                Anime
-              </span>
-              <span class="badge md:badge-lg badge-outline badge-success py-3.5 my-1 bg-success/10">
-                <i class="bi bi-suit-heart-fill"></i>
-                Vtubers
-              </span>
-              <span class="badge md:badge-lg badge-outline badge-warning py-3.5 my-1 bg-warning/10">
-                <i class="bi bi-person-heart"></i>
-                Illustrator
-              </span>
-              <span class="badge md:badge-lg badge-outline badge-warning py-3.5 my-1 bg-warning/10">
-                <i class="bi bi-person-heart"></i>
-                Bassist
-              </span>
-              <span class="badge md:badge-lg badge-outline badge-primary py-3.5 my-1 bg-primary/10">
-                <i class="bi bi-briefcase-fill"></i>
-                Programmer
-              </span>
-            </div>
-          </div>
-        </div>
-        <div class="divider">Links</div>
-        <div class="px-4 space-y-1">
-          <p class="text-base">
-            <i class="bi-discord mr-1"></i>
-            <span>@stevesepp87</span>
-          </p>
-          <p class="text-base">
-            <i class="bi bi-twitter mr-1"></i>
-            <a class="link link-accent link-hover" href="https://x.com/SteveSepp87">@SteveSepp87</a>
-          </p>
-          <p class="text-base">
-            <i class="bi bi-youtube mr-1"></i>
-            <a class="link link-accent link-hover" href="https://www.youtube.com/@stevesepp87">尾矢すみ</a>
-          </p>
-          <p class="text-base">
-            <i class="bi bi-youtube mr-1"></i>
-            <a class="link link-accent link-hover" href="https://www.youtube.com/@尾矢すみsub">尾矢すみSub</a>
-          </p>
-        </div>
-        <div class="divider"></div>
-        <ul class="menu bg-base-200 rounded-box w-full mt-4 z-0">
-          <li>
-            <button data-dialog-toggle="modal__mobilegames">
-              Game Collection
-              <i class="bi bi-three-dots text-right"></i>
-            </button>
-          </li>
-        </ul>
-        <div class="divider"></div>
-      </div>
-      <div class="modal-backdrop" data-dialog-toggle="modal__about"></div>
-    </dialog>
-    <!-- Modal Playlist -->
-    <dialog class="modal" id="modal__songlist">
-      <div class="modal-box max-w-prose max-h-dvh border border-slate-400">
-        <button class="btn btn-sm btn-circle btn-ghost float-right" data-dialog-toggle="modal__songlist">✕</button>
-        <div class="md:text-2xl text-xl font-bold">Playlist</div>
-        <hr class="mb-8 mt-6" />
-        <iframe
-          style="border-radius: 12px"
-          src="https://open.spotify.com/embed/playlist/4lTKny2Yg8LvbEAYSbeiXi?utm_source=generator&theme=0"
-          width="100%"
-          height="352"
-          frameborder="0"
-          allowfullscreen=""
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          loading="lazy"
-        ></iframe>
-      </div>
-      <div class="modal-backdrop" data-dialog-toggle="modal__songlist"></div>
-    </dialog>
-    <!-- Modal Discord -->
-    <dialog class="modal" id="modal__discord">
-      <div class="modal-box max-w-prose max-h-dvh border border-slate-400">
-        <button class="btn btn-sm btn-circle btn-ghost float-right" data-dialog-toggle="modal__discord">✕</button>
-        <div class="md:text-2xl text-xl font-bold mb-8">Unoffical Gawr Gura Fan Server</div>
-        <div class="mockup-window bg-base-300 border w-full">
-          <img id="server-banner" />
-          <div class="absolute top-16 px-4 w-full">
-            <div
-              class="md:text-xl text-lg stroke-dark text-ellipsis whitespace-nowrap overflow-hidden"
-              id="server-name"
-            ></div>
-          </div>
-          <div class="avatar relative -top-16 -mb-28 px-4 shadow-lg">
-            <div class="w-28 ring-3 ring-info ring-offset-base-100 ring-offset-2 rounded-full">
-              <img id="server-icon" />
-            </div>
-          </div>
-          <div class="text-end pb-4 pt-2 px-2">
-            <div class="stat">
-              <div class="stat-title">成員數</div>
-              <div class="stat-value text-success" id="server-members"></div>
-            </div>
-          </div>
-          <a class="btn btn-primary rounded-none" href="https://discord.gg/AtlantisCord" target="_blank">
-            <i class="bi-discord"></i><span class="md:text-lg text-base">加入伺服器</span>
-          </a>
-        </div>
-      </div>
-      <div class="modal-backdrop" data-dialog-toggle="modal__discord"></div>
-    </dialog>
-    <!-- Modal Mobile Games -->
-    <dialog class="modal" id="modal__mobilegames">
-      <div class="modal-box max-w-prose max-h-dvh border border-slate-400 shadow-2xl backdrop-blur-lg bg-white/10">
-        <button class="btn btn-sm btn-circle btn-ghost float-right hover-scale" data-dialog-toggle="modal__mobilegames">✕</button>
-        <div class="md:text-2xl text-xl font-bold">Game Collection</div>
-        <hr class="mb-8 mt-6 divider-glow" />
-        <ul class="list space-y-2">
-          <li class="list-row hover-scale">
-            <div><img class="size-14 hover-scale shadow-lg" src="static/img/gfl-app.webp" /></div>
-            <div class="text-base">
-              <div class="text-lg">少女前線</div>
-              <div class="font-semibold opacity-60">UID: 3447</div>
-            </div>
-            <a class="btn btn-square btn-ghost hover-scale" data-dialog-toggle="modal__gflprofile">
-              <i class="bi bi-person-vcard text-2xl"></i>
-            </a>
-          </li>
-          <li class="list-row hover-scale">
-            <div><img class="size-14 hover-scale shadow-lg" src="static/img/gfl2-app.webp" /></div>
-            <div class="text-base">
-              <div class="text-lg">少女前線2：追放</div>
-              <div class="font-semibold opacity-60">UID: 3372080</div>
-            </div>
-            <a class="btn btn-square btn-ghost hover-scale" data-dialog-toggle="modal__gfl2profile">
-              <i class="bi bi-person-vcard text-2xl"></i>
-            </a>
-          </li>
-          <li class="list-row hover-scale">
-            <div><img class="size-14 hover-scale shadow-lg" src="static/img/zzz-app.webp" /></div>
-            <div class="text-base">
-              <div class="text-lg">絕區零</div>
-              <div class="font-semibold opacity-60">UID: 1312987284</div>
-            </div>
-          </li>
-          <li class="list-row hover-scale">
-            <div><img class="size-14 hover-scale shadow-lg" src="static/img/ffxiv-icon.webp" /></div>
-            <div class="text-base">
-              <div class="text-lg">Final Fantasy XIV</div>
-            </div>
-            <a class="btn btn-square btn-ghost hover-scale" data-dialog-toggle="modal__ffxivprofile">
-              <i class="bi bi-person-vcard text-2xl"></i>
-            </a>
-          </li>
-          <li class="list-row hover-scale">
-            <div><img class="size-14 hover-scale shadow-lg" src="static/img/cs2-app.webp" /></div>
-            <div class="text-base">
-              <div class="text-lg">Counter-Strike 2</div>
-            </div>
-          </li>
-        </ul>
-        <div class="divider divider-glow"></div>
-      </div>
-      <div class="modal-backdrop backdrop-blur-sm bg-gradient-to-br from-black/40 via-primary/10 to-transparent" data-dialog-toggle="modal__mobilegames"></div>
-    </dialog>
-    <!-- Modal Mobile Games Profiles -->
-    <dialog class="modal" id="modal__gflprofile">
-      <div class="modal-box container max-h-dvh backdrop-blur-md bg-white/10 border border-slate-400 shadow-2xl overflow-visible text-center">
-        <div class="hover-3d rounded-xl shadow-lg border border-primary/20 bg-white/10">
-          <!-- content -->
-          <figure class="max-w-dvw md:max-w-[50dvw] mx-auto">
-            <img class="rounded-xl shadow-xl max-h-[80dvh]" src="static/img/gfl-profile.webp" />
-          </figure>
-          <!-- 8 empty divs needed for the 3D effect -->
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-        </div>
-      </div>
-      <div class="modal-backdrop backdrop-blur-sm bg-gradient-to-br from-black/40 via-primary/10 to-transparent" data-dialog-toggle="modal__gflprofile"></div>
-    </dialog>
-    <dialog class="modal" id="modal__gfl2profile">
-      <div class="modal-box container max-h-dvh backdrop-blur-md bg-white/10 border border-slate-400 shadow-2xl overflow-visible text-center">
-        <div class="hover-3d rounded-xl shadow-lg border border-primary/20 bg-white/10">
-          <!-- content -->
-          <figure class="max-w-dvw md:max-w-[50dvw] mx-auto">
-            <img class="rounded-xl shadow-xl max-h-[80dvh]" src="static/img/gfl2-profile.webp" />
-          </figure>
-          <!-- 8 empty divs needed for the 3D effect -->
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-        </div>
-      </div>
-      <div class="modal-backdrop backdrop-blur-sm bg-gradient-to-br from-black/40 via-primary/10 to-transparent" data-dialog-toggle="modal__gfl2profile"></div>
-    </dialog>
-    <dialog class="modal mx-auto" id="modal__ffxivprofile">
-      <div class="modal-box container max-h-dvh backdrop-blur-md bg-white/10 border border-slate-400 shadow-2xl overflow-visible text-center">
-        <div class="hover-3d rounded-xl shadow-lg border border-primary/20 bg-white/10">
-          <!-- content -->
-          <figure class="max-w-dvw md:max-w-[50dvw] mx-auto">
-            <img class="rounded-xl shadow-xl max-h-[80dvh]" src="static/img/ffxiv-profile.webp" />
-          </figure>
-          <!-- 8 empty divs needed for the 3D effect -->
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-        </div>
-      </div>
-      <div class="modal-backdrop backdrop-blur-sm bg-gradient-to-br from-black/40 via-primary/10 to-transparent" data-dialog-toggle="modal__ffxivprofile"></div>
-    </dialog>
-  </body>
-</html>
+    </article>
+  </div>
+</section>
+</main>
+<footer><button id="prev" aria-label="Previous">←</button><div id="rail"><input aria-label="Progress" type="range" min="0" max="1000" value="0"><button class="photo" id="saturn" aria-label="Saturn"></button></div><button id="next" aria-label="Next">→</button></footer>
+<dialog><button id="close" aria-label="Close">×</button><div id="photo"></div><div class="viewer"><button id="back">←</button><span></span><button id="zoom">＋</button><button id="forward">→</button></div></dialog>
+</body></html>
