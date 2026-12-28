@@ -1,96 +1,166 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050913">
-<title>み</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="static/css/lunar.css">
-<style>#saturn.photo::before{filter:url(#saturn-key)}</style>
-<script defer src="static/js/lunar.js"></script>
-</head>
-<body>
-<svg width="0" height="0" aria-hidden="true" style="position:absolute">
-  <defs>
-    <filter id="saturn-key" color-interpolation-filters="sRGB">
-      <feConvolveMatrix order="3" kernelMatrix="0 -.4 0 -.4 2.6 -.4 0 -.4 0"
-        divisor="1" edgeMode="duplicate" preserveAlpha="true"/>
-      <feColorMatrix type="matrix" values="
-        1 0 0 0 0
-        0 1 0 0 0
-        0 0 1 0 0
-        3 3 3 0 -.12"/>
-    </filter>
-  </defs>
-</svg>
-<canvas id="sky" aria-hidden="true"></canvas>
-<header>
-<a class="brand" href="#home"><i></i>oyasumi.me</a>
-<nav id="nav"><a href="#home">Home</a><a href="#profile">Profile</a><a href="#gallery">Gallery</a><a href="#games">Games</a><a href="#music">Music</a><a href="#atlantis">AtlantisCord</a><a href="#lunaria">Lunaria</a></nav>
-<div class="tools">
-<select aria-label="Language" id="language"><option>繁中</option><option>EN</option><option>日本語</option></select>
-<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu">☰</button>
-</div>
-</header>
-<main>
-<section id="home">
-<div class="planet"><img src="static/gallery/2ee0d49266c49e33.jpg" alt=""></div>
-<div class="intro"><div class="ornament">✦</div><h1 lang="ja">尾矢すみ</h1><p>OYASUMI.ME</p>
-<a class="explore" href="#profile"><span>向右探索</span><b></b></a></div>
-</section>
-<section id="profile"><article><h2>Profile</h2>
-<div class="glass"><div class="person"><img src="static/img/4e811d9984023cd7.webp" alt=""><div><h3 lang="ja"></h3><small></small></div></div><div class="tags"></div>
-<div class="link-title">Links</div><div id="links"><button id="copy" aria-live="polite"><i class="bi bi-discord" aria-hidden="true"></i><span></span></button></div></div></article></section>
-<section id="gallery"><article><h2>Gallery</h2><div class="strip"></div></article></section>
-<section id="games"><article><h2>Games</h2><div class="accordion"></div></article></section>
-<section id="music"><h2>Music</h2><article><iframe title="Spotify playlist" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture"></iframe><a id="spotify" target="_blank" rel="noopener">Spotify ↗</a></article></section>
-<section id="atlantis">
-  <article class="atlantis-layout">
-    <div class="atlantis-intro">
-      <h2>AtlantisCord</h2>
-      <p id="atlantis-description">Gawr Gura 非官方粉絲社群</p>
-    </div>
-    <div class="invite-card">
-      <div class="invite-banner"><img id="server-banner" alt="" hidden></div>
-      <div class="invite-content">
-        <div class="invite-icon"><i class="bi bi-discord" aria-hidden="true"></i><img id="server-icon" alt="" hidden></div>
-        <h3 id="server-name">AtlantisCord</h3>
-        <div class="invite-counts">
-          <span><i class="online-dot" aria-hidden="true"></i><b id="server-online">—</b> <span id="online-label">在線</span></span>
-          <span><i class="member-dot" aria-hidden="true"></i><b id="server-members">—</b> <span id="members-label">位成員</span></span>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#050913" />
+    <title>み</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="static/css/lunar.css" />
+    <script defer src="static/js/lunar.js"></script>
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <header>
+      <a class="brand" href="#home"><i></i>oyasumi.me</a>
+      <nav id="nav">
+        <a href="#home">Home</a><a href="#profile">Profile</a><a href="#gallery">Gallery</a><a href="#games">Games</a
+        ><a href="#music">Music</a><a href="#atlantis">AtlantisCord</a><a href="#lunaria">Lunaria</a>
+      </nav>
+      <div class="tools">
+        <select aria-label="Language" id="language">
+          <option>繁中</option>
+          <option>EN</option>
+          <option>日本語</option>
+        </select>
+        <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu">☰</button>
+      </div>
+    </header>
+    <main>
+      <section id="home">
+        <div class="planet"><img src="static/gallery/2ee0d49266c49e33.jpg" alt="" /></div>
+        <div class="intro">
+          <div class="ornament">✦</div>
+          <h1 lang="ja">尾矢すみ</h1>
+          <p>OYASUMI.ME</p>
+          <a class="explore" href="#profile"><span>向右探索</span><b></b></a>
         </div>
-        <p class="invite-status" id="invite-status" role="status">讀取社群資訊中…</p>
-        <a class="invite-join" href="https://discord.gg/AtlantisCord" target="_blank" rel="noopener noreferrer"><i class="bi bi-discord" aria-hidden="true"></i><span id="invite-join-label">加入 Discord</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-      </div>
-    </div>
-  </article>
-</section>
-<section id="lunaria">
-  <div class="luna-stage">
-    <div class="portrait"></div>
-    <article>
-      <h2>Lunaria</h2>
-      <div class="chapters" role="navigation" aria-label="Lunaria">
-        <a href="#lunaria">Profile</a>
-        <a href="#lunaria-intro">Introduction</a>
-        <a href="#lunaria-behind">Behind Lunaria</a>
-        <a href="#lunaria-chess">Chess System</a>
-      </div>
-      <div class="pages">
-        <div class="chapter" aria-label="Profile">
-          <h3></h3><p></p><small></small><div class="tags"></div>
-          <a id="lichess" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">♞</span> Lichess · @Lunaria1221 ↗</a>
-          <div id="story"></div><blockquote hidden></blockquote>
+      </section>
+      <section id="profile">
+        <article>
+          <h2>Profile</h2>
+          <div class="glass">
+            <div class="person">
+              <img src="static/img/4e811d9984023cd7.webp" alt="" />
+              <div>
+                <h3 lang="ja"></h3>
+                <small></small>
+              </div>
+            </div>
+            <div class="tags"></div>
+            <div class="link-title">Links</div>
+            <div id="links">
+              <button id="copy" aria-live="polite">
+                <i class="bi bi-discord" aria-hidden="true"></i><span></span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section id="gallery">
+        <article>
+          <h2>Gallery</h2>
+          <div class="strip"></div>
+        </article>
+      </section>
+      <section id="games">
+        <article>
+          <h2>Games</h2>
+          <div class="accordion"></div>
+        </article>
+      </section>
+      <section id="music">
+        <h2>Music</h2>
+        <article>
+          <iframe
+            title="Spotify playlist"
+            loading="lazy"
+            allow="encrypted-media; fullscreen; picture-in-picture"
+          ></iframe
+          ><a id="spotify" target="_blank" rel="noopener">Spotify ↗</a>
+        </article>
+      </section>
+      <section id="atlantis">
+        <article class="atlantis-layout">
+          <div class="atlantis-intro">
+            <h2>AtlantisCord</h2>
+            <p id="atlantis-description">Gawr Gura 非官方粉絲社群</p>
+          </div>
+          <div class="invite-card">
+            <div class="invite-banner"><img id="server-banner" alt="" hidden /></div>
+            <div class="invite-content">
+              <div class="invite-icon">
+                <i class="bi bi-discord" aria-hidden="true"></i><img id="server-icon" alt="" hidden />
+              </div>
+              <h3 id="server-name">AtlantisCord</h3>
+              <div class="invite-counts">
+                <span
+                  ><i class="online-dot" aria-hidden="true"></i><b id="server-online">—</b>
+                  <span id="online-label">在線</span></span
+                >
+                <span
+                  ><i class="member-dot" aria-hidden="true"></i><b id="server-members">—</b>
+                  <span id="members-label">位成員</span></span
+                >
+              </div>
+              <p class="invite-status" id="invite-status" role="status">讀取社群資訊中…</p>
+              <a class="invite-join" href="https://discord.gg/AtlantisCord" target="_blank" rel="noopener noreferrer"
+                ><i class="bi bi-discord" aria-hidden="true"></i><span id="invite-join-label">加入 Discord</span
+                ><i class="bi bi-arrow-up-right" aria-hidden="true"></i
+              ></a>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section id="lunaria">
+        <div class="luna-stage">
+          <div class="portrait"></div>
+          <article>
+            <h2>Lunaria</h2>
+            <div class="chapters" role="navigation" aria-label="Lunaria">
+              <a href="#lunaria">Profile</a>
+              <a href="#lunaria-intro">Introduction</a>
+              <a href="#lunaria-behind">Behind Lunaria</a>
+              <a href="#lunaria-chess">Chess System</a>
+            </div>
+            <div class="pages">
+              <div class="chapter" aria-label="Profile">
+                <h3></h3>
+                <p></p>
+                <small></small>
+                <div class="tags"></div>
+                <a id="lichess" target="_blank" rel="noopener noreferrer"
+                  ><span aria-hidden="true">♞</span> Lichess · @Lunaria1221 ↗</a
+                >
+                <div id="story"></div>
+                <blockquote hidden></blockquote>
+              </div>
+              <div class="chapter" id="lunaria-intro" aria-label="Introduction"></div>
+              <div class="chapter" id="lunaria-behind" aria-label="Behind Lunaria"></div>
+              <div class="chapter" id="lunaria-chess" aria-label="Chess System"></div>
+            </div>
+          </article>
         </div>
-        <div class="chapter" id="lunaria-intro" aria-label="Introduction"></div>
-        <div class="chapter" id="lunaria-behind" aria-label="Behind Lunaria"></div>
-        <div class="chapter" id="lunaria-chess" aria-label="Chess System"></div>
+      </section>
+    </main>
+    <footer>
+      <button id="prev" aria-label="Previous">←</button>
+      <div id="rail">
+        <input aria-label="Progress" type="range" min="0" max="1000" value="0" /><button
+          id="saturn"
+          aria-label="Saturn"
+        >
+          <span class="saturn-disc" aria-hidden="true"></span>
+        </button>
       </div>
-    </article>
-  </div>
-</section>
-</main>
-<footer><button id="prev" aria-label="Previous">←</button><div id="rail"><input aria-label="Progress" type="range" min="0" max="1000" value="0"><button class="photo" id="saturn" aria-label="Saturn"></button></div><button id="next" aria-label="Next">→</button></footer>
-<dialog><button id="close" aria-label="Close">×</button><div id="photo"></div><div class="viewer"><button id="back">←</button><span></span><button id="zoom">＋</button><button id="forward">→</button></div></dialog>
-</body></html>
+      <button id="next" aria-label="Next">→</button>
+    </footer>
+    <dialog>
+      <button id="close" aria-label="Close">×</button>
+      <div id="photo"></div>
+      <div class="viewer">
+        <button id="back">←</button><span></span><button id="zoom">＋</button><button id="forward">→</button>
+      </div>
+    </dialog>
+  </body>
+</html>
