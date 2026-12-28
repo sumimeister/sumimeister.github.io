@@ -285,6 +285,11 @@ function labels(){
   document.body.classList.toggle('quiet',quiet)
   if(!site)return
   const luna=site.lunaria
+  $('#lunaria h3').textContent=t(...luna.name)
+  $('.portrait img').alt=t(...luna.name)
+  site.games.forEach(([name],i)=>{
+    $('.accordion').children[i].querySelector('span').firstChild.nodeValue=t(...name)
+  })
   $('#lichess').href=luna.lichess
   $('#story').textContent=t(...luna.story)
   chapters[1].replaceChildren()
@@ -365,7 +370,7 @@ async function init(){
     const btn=element('button',cards)
     btn.className='game'
     const art=element('img',btn);art.alt='';art.src='static/img/'+image+'.webp'
-    element('small',element('span',btn,name),id)
+    element('small',element('span',btn,t(...name)),id)
     function expand(on=true){
       for(const other of cards.children){
         const open=other===btn&&on
@@ -380,8 +385,7 @@ async function init(){
   })
   $('iframe').src='https://open.spotify.com/embed/playlist/'+playlist+'?theme=0'
   $('#spotify').href='https://open.spotify.com/playlist/'+playlist
-  $('#lunaria h3').textContent=lunaria.name
-  asset($('.portrait'),'a4ee1f4eb3a3256a.jpg',lunaria.name,'img')
+  asset($('.portrait'),'a4ee1f4eb3a3256a.jpg',t(...lunaria.name),'img')
   $('#saturn').onclick=()=>showPhoto(site.gallery.indexOf('d507bd4c3ef5e8a8.jpg'))
   labels();jump()
 }

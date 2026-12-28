@@ -82,9 +82,9 @@
         "https://www.youtube.com/@尾矢すみsub"
       ],
       [
-        "discord",
-        "AtlantisCord",
-        "https://discord.gg/AtlantisCord"
+        "threads",
+        "@sumi_.ffxiv",
+        "https://www.threads.com/@sumi_.ffxiv"
       ]
     ]
   },
@@ -121,34 +121,58 @@
   ],
   "games": [
     [
-      "Final Fantasy XIV",
+      [
+        "Final Fantasy XIV",
+        "Final Fantasy XIV",
+        "ファイナルファンタジーXIV"
+      ],
       "c97f56cbc77fb604",
       "月空酥米"
     ],
     [
-      "Counter-Strike 2",
+      [
+        "Counter-Strike 2",
+        "Counter-Strike 2",
+        "Counter-Strike 2"
+      ],
       "e7ff7d6764e5c834",
       ""
     ],
     [
-      "少女前線",
+      [
+        "少女前線",
+        "Girls' Frontline",
+        "ドールズフロントライン"
+      ],
       "15e2b86b239bccb9",
       "UID 3447"
     ],
     [
-      "少女前線 2：追放",
+      [
+        "少女前線 2：追放",
+        "Girls' Frontline 2: Exilium",
+        "ドールズフロントライン2：エクシリウム"
+      ],
       "4630c54e4fad3105",
       "UID 3372080"
     ],
     [
-      "絕區零",
+      [
+        "絕區零",
+        "Zenless Zone Zero",
+        "ゼンレスゾーンゼロ"
+      ],
       "c96f4ba09876d7a2",
       "UID 1312987284"
     ]
   ],
   "playlist": "4lTKny2Yg8LvbEAYSbeiXi",
   "lunaria": {
-    "name": "露奈莉亞",
+    "name": [
+      "露奈莉亞",
+      "Lunaria",
+      "ルナリア"
+    ],
     "title": [
       "月下的幼龍，群星的記述者",
       "Young Dragon Beneath the Moon, Chronicler of the Stars",
